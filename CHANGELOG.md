@@ -3,6 +3,29 @@
 The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/); versioning follows SemVer
 (0.x — API not yet stable). For older versions, see the git tag history.
 
+## [0.55.1] — 2026-12-04
+### Fixed
+- "View body" stayed blank for large bodies — and could crash low-memory devices — because the
+  whole text was drawn as a single SwiftUI `Text`; a body of ~100k characters is past what one
+  text layer can render. The viewer now draws through a read-only, selectable `UITextView` that
+  lays out and draws only what is on screen (TextKit 2 on iOS 16+, TextKit 1 on iOS 15). A
+  100,000-character body opens instantly and keeps the screen at ~25–30 MB on an iPhone 17 Pro Max
+  simulator.
+- Long text is prepared off the main thread, search re-filters it after typing pauses, and
+  coloring stops above 50,000 characters (plain monospaced text from there). Small bodies look
+  exactly as before.
+- A compact JSON body cut by `maxBodyLength` no longer shows as one unreadable line: it is
+  indented without being parsed, and a banner states where it was cut ("Cut at 100,000
+  characters…") and that copy/share contain only that part.
+- Lines longer than 1,000 characters are split into separate paragraphs for display only, so a
+  single huge line can't hold hundreds of MB; copying removes the split again.
+
+### Changed
+- With line wrap off, lines are laid out up to ~4,000 pt (≈400 columns) wide and wrap beyond.
+- On iOS 15 the line-wrap toggle is hidden and text always wraps: TextKit 1 can't draw unwrapped
+  lines past the view's width.
+- iOS 16+: ⌘F and "Find Selection" highlight matches in place, alongside the line-filter search.
+
 ## [0.55.0] — 2026-09-28
 ### Changed
 - The minimum iOS version drops from **17 to 15**. Only the viewer used newer APIs; the engine and
