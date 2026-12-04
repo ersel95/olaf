@@ -3,7 +3,10 @@
 The format is inspired by [Keep a Changelog](https://keepachangelog.com/en/); versioning follows SemVer
 (0.x — API not yet stable). For older versions, see the git tag history.
 
-## [0.55.1] — 2026-12-04
+## [0.55.2] — 2026-12-04
+`0.55.1` was tagged but never released: it did not compile with Xcode 16 ("ambiguous use of
+'toolbar(content:)'" in the text viewer). `0.55.2` is the same change, building on Xcode 16 and 27.
+
 ### Fixed
 - "View body" stayed blank for large bodies — and could crash low-memory devices — because the
   whole text was drawn as a single SwiftUI `Text`; a body of ~100k characters is past what one

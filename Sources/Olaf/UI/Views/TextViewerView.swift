@@ -42,21 +42,19 @@ struct TextViewerView: View {
         .searchable(text: $query, prompt: "Search")
         .task(id: query) { await model.show(query: query) }
         .toolbar {
-            if SelectableTextView.supportsUnwrappedLines {
-                ToolbarItem(placement: .topBarTrailing) {
+            // One group rather than an `if` around a `ToolbarItem`: Xcode 16's toolbar builder
+            // can't resolve a conditional item ("ambiguous use of 'toolbar(content:)'").
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                if SelectableTextView.supportsUnwrappedLines {
                     Button { wrapLines.toggle() } label: {
                         Image(systemName: wrapLines ? "text.alignleft" : "arrow.left.and.right")
                     }
                     .accessibilityLabel(wrapLines ? "Turn off line wrap" : "Wrap lines")
                 }
-            }
-            ToolbarItem(placement: .topBarTrailing) {
                 Button { olafCopy(model.fullText, showing: $didCopy) } label: {
                     Image(systemName: didCopy ? "checkmark" : "doc.on.doc")
                 }
                 .accessibilityLabel("Copy")
-            }
-            ToolbarItem(placement: .topBarTrailing) {
                 Button { presentShareSheet([model.fullText]) } label: {
                     Image(systemName: "square.and.arrow.up")
                 }
